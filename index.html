@@ -24,19 +24,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css?v=1">
+<link rel="stylesheet" href="css/estilos.css?v=5">
 </head>
 <body class="bloqueado">
 
 <div id="intro" role="dialog" aria-label="Abrir invitación">
   <button id="abrir" type="button" aria-label="Abrir la invitación">
-    <span class="luna" aria-hidden="true"></span>
-    <span class="tarjeta">
-      <span class="sobretitulo">Noche brillante</span>
-      <span class="intro-nombre">Ashley</span>
-      <span class="sello">XV</span>
-    </span>
-    <span class="pastilla">Toca para abrir tu invitación</span>
+    <video id="sobreVideo" src="media/sobre.mp4?v=1" poster="media/sobre.jpg?v=1" muted playsinline preload="auto" aria-hidden="true"></video>
+    <span class="intro-titulo">Ashley Nicole</span>
+    <span class="pastilla">Toca el sobre para abrir</span>
   </button>
 </div>
 
@@ -50,7 +46,7 @@
     <img src="img/portada.jpg" alt="Ashley con vestido celeste y corona junto a un ventanal">
     <p class="sobretitulo">Mis XV años</p>
     <h1>Ashley Nicole</h1>
-    <p class="fecha-corta">22 · 01 · 2027</p>
+    <p class="fecha-corta">Noche brillante</p>
   </section>
 
   <!-- Frase, texto principal y anfitriones -->
@@ -65,6 +61,20 @@
   </section>
 
   <section class="foto"><img class="revela" loading="lazy" src="img/rosa.jpg" alt="Ashley con corona y una rosa roja"></section>
+
+  <!-- Fecha para raspar -->
+  <section class="marino">
+    <div class="centro revela">
+      <h2>Descubre la fecha</h2>
+      <p class="texto">Raspa con tu dedo el polvo de estrellas ✨</p>
+      <div class="raspa" id="raspa">
+        <p class="dato">Viernes<br><b>22</b><br>de enero 2027</p>
+        <canvas id="lienzoRaspa" aria-hidden="true"></canvas>
+      </div>
+      <button class="enlace" type="button" id="revelar">Ver sin raspar</button>
+      <p class="script" id="listo" role="status"></p>
+    </div>
+  </section>
 
   <!-- Cuenta regresiva -->
   <section class="marino">
@@ -83,11 +93,9 @@
 
   <section class="foto"><img class="revela" loading="lazy" src="img/balcon.jpg" alt="Ashley sonriendo en el balcón con luces"></section>
 
-  <!-- Fecha, hora y lugar -->
+  <!-- Hora y lugar -->
   <section class="marino">
     <div class="centro marco revela">
-      <p class="etiqueta">Fecha</p>
-      <p class="dato">Viernes<br>22 de enero 2027</p>
       <p class="etiqueta">Hora</p>
       <p class="dato">9:00 p. m.</p>
       <p class="etiqueta">Lugar</p>
@@ -132,6 +140,8 @@
     <div class="centro revela">
       <h2>Vestimenta</h2>
       <p class="script">Formal</p>
+      <div class="azules" aria-hidden="true"><i style="--c:#0d1c4a"></i><i style="--c:#1f4fbf"></i><i style="--c:#4f8fe6"></i><i style="--c:#a9d6ff"></i></div>
+      <p class="texto">El color azul y todas sus tonalidades están reservados exclusivamente para la quinceañera.</p>
       <p class="estrellitas" aria-hidden="true">✦ ✧ ✦</p>
 
       <h2>Un mensaje para mí</h2>
@@ -198,6 +208,7 @@
 
   <!-- Despedida -->
   <section class="cierre">
+    <img class="luna-cierre flota" loading="lazy" src="img/luna.jpg" alt="">
     <div class="centro revela">
       <p class="texto">Gracias por acompañarme a brillar en esta noche tan especial. ¡Te espero!</p>
       <p class="script firma">Ashley Nicole</p>
@@ -207,8 +218,8 @@
 
 </main>
 
-<script src="config.js?v=1"></script>
-<script src="js/app.js?v=1"></script>
-<script src="js/luces.js?v=1"></script>
+<script src="config.js?v=2"></script>
+<script src="js/app.js?v=4"></script>
+<script src="js/luces.js?v=2"></script>
 </body>
 </html>

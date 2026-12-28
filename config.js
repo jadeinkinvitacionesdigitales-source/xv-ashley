@@ -8,7 +8,7 @@ window.CONFIG = {
   // Carpeta de Google Drive para las fotos de los invitados (vacío: la galería no se muestra)
   drive: '',
   // Música de fondo, p. ej. 'musica/cancion.mp3' (vacío: sin música)
-  musica: ''
+  musica: 'media/cancion.mp3?v=1'
 };
 
 // Datos que usa el panel (panel.html)
