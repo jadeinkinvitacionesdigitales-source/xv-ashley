@@ -133,6 +133,19 @@
     </div>
   </section>
 
+  <!-- Galería de fotos de los invitados (con config.js drive y img/qr-drive.png) -->
+  <section class="marino" id="galeria" hidden>
+    <div class="centro revela">
+      <h2>Mi galería</h2>
+      <p class="texto">Me encantaría ver mis XV a través de tus ojos. ¡Sube tus mejores fotos!</p>
+      <a class="boton" id="btnDrive" target="_blank" rel="noopener">⬆ Subir mis fotos</a>
+      <a class="qr" id="qrDrive" target="_blank" rel="noopener">
+        <img data-src="img/qr-drive.png" alt="Código QR para subir fotos a la galería">
+        <span>Escanea el código</span>
+      </a>
+    </div>
+  </section>
+
   <section class="foto"><img class="revela" loading="lazy" src="img/mirador.jpg" alt="Ashley en la baranda con su vestido celeste"></section>
 
   <!-- Vestimenta, mensaje y playlist -->
@@ -163,18 +176,6 @@
         <input id="song" maxlength="120" placeholder="Escribe tu canción">
         <p class="aviso" id="songErr" role="status"></p>
         <button class="boton" type="button" id="sendSong">Sugerir canción</button>
-      </div>
-
-      <!-- Galería: aparece cuando config.js tenga el enlace de Drive (y su QR en img/qr-drive.png) -->
-      <div class="centro" id="galeria" hidden>
-        <p class="estrellitas" aria-hidden="true">✦ ✧ ✦</p>
-        <h2>Mi galería</h2>
-        <p class="texto">Me encantaría ver mis XV a través de tus ojos. ¡Sube tus mejores fotos!</p>
-        <a class="boton" id="btnDrive" target="_blank" rel="noopener">⬆ Subir mis fotos</a>
-        <a class="qr" id="qrDrive" target="_blank" rel="noopener">
-          <img data-src="img/qr-drive.png" alt="Código QR para subir fotos a la galería">
-          <span>Escanea el código</span>
-        </a>
       </div>
     </div>
   </section>
@@ -218,7 +219,7 @@
 
 </main>
 
-<script src="config.js?v=2"></script>
+<script src="config.js?v=3"></script>
 <script src="js/app.js?v=4"></script>
 <script src="js/luces.js?v=2"></script>
 </body>

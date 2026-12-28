@@ -6,7 +6,7 @@ window.CONFIG = {
   // Fecha y hora del evento (hora de Panamá, UTC-5)
   fechaEvento: '2027-01-22T21:00:00-05:00',
   // Carpeta de Google Drive para las fotos de los invitados (vacío: la galería no se muestra)
-  drive: '',
+  drive: 'https://drive.google.com/drive/folders/11NbO2CbFzn604m_VoBw5cI57JmtKQe4_?usp=sharing',
   // Música de fondo, p. ej. 'musica/cancion.mp3' (vacío: sin música)
   musica: 'media/cancion.mp3?v=1'
 };
