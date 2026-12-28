@@ -17,5 +17,5 @@ window.INVITACION = {
   fechaTexto: 'Viernes 22 de enero de 2027',
   hora: '9:00 p. m.',
   // Google Apps Script (/exec) que guarda confirmaciones, mensajes y canciones
-  scriptUrl: ''
+  scriptUrl: 'https://script.google.com/macros/s/AKfycbzWjG8aP0f2yAEUDC7LUOyJfwAfEQe50ckKV3OIZHbwwU1-YfzX0pquJLY21WMBG5jV/exec'
 };
