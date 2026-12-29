@@ -216,6 +216,14 @@ header h1{font-family:"Great Vibes",cursive;font-weight:400;font-size:44px;color
 
   function sinConexion(html){ q("#sinConexion").innerHTML=html; q("#sinConexion").hidden=false; q("#conDatos").hidden=true; q("#cardRsvp").hidden=true; q("#cardCanc").hidden=true; q("#cardMens").hidden=true; }
 
+  // Clave en la propia página: algunos navegadores (dentro de otras apps) no muestran prompt()
+  function pedirClave(aviso){
+    sinConexion('<form id="fClave" style="display:flex;flex-direction:column;gap:10px"><label for="clavePanel"><b>'+aviso+'</b></label>'+
+      '<input id="clavePanel" type="password" autocomplete="current-password" autocapitalize="off" style="font:inherit;font-size:16px;padding:10px;border:1px solid #b08a3e;border-radius:10px;width:100%;box-sizing:border-box">'+
+      '<button class="btn" type="submit">Ver respuestas</button></form>');
+    q("#fClave").onsubmit=e=>{ e.preventDefault(); const v=q("#clavePanel").value.trim(); if(!v) return; localStorage.setItem("panelClaveAshley",v); cargar(); };
+  }
+
   async function cargar(){
     if(!SCRIPT){
       sinConexion('<b>Las respuestas aún no están conectadas.</b> Mientras tanto, las confirmaciones y canciones llegan por WhatsApp.<ol>'+
@@ -225,13 +233,13 @@ header h1{font-family:"Great Vibes",cursive;font-weight:400;font-size:44px;color
         '<li>Envía la URL que termina en <b>/exec</b> para conectarla.</li></ol>');
       return;
     }
-    let clave = localStorage.getItem("panelClaveAshley");
-    if(!clave){ clave = prompt("Escribe la clave del panel:"); if(!clave) return sinConexion("Escribe la clave del panel para ver las respuestas. Toca «Actualizar»."); localStorage.setItem("panelClaveAshley",clave); }
+    const clave = localStorage.getItem("panelClaveAshley");
+    if(!clave) return pedirClave("Escribe la clave del panel para ver las respuestas");
     q("#estado").textContent="Cargando…"; q("#conDatos").hidden=false; q("#sinConexion").hidden=true;
     try{
       const u=new URL(SCRIPT); u.searchParams.set("action","list"); u.searchParams.set("key",clave); u.searchParams.set("t",Date.now());
       const j=await (await fetch(u.href)).json();
-      if(!j.ok){ if(j.error==="clave"){ localStorage.removeItem("panelClaveAshley"); return sinConexion("La clave no es correcta. Toca «Actualizar» para escribirla de nuevo."); } throw new Error(j.error); }
+      if(!j.ok){ if(j.error==="clave"){ localStorage.removeItem("panelClaveAshley"); return pedirClave("La clave no es correcta. Escríbela otra vez"); } throw new Error(j.error); }
       datos={rsvps:j.rsvps||[],canciones:j.canciones||[],mensajes:j.mensajes||[]};
       pintar(); q("#estado").textContent="Actualizado "+new Date().toLocaleTimeString("es",{hour:"numeric",minute:"2-digit"});
     }catch(e){ sinConexion("No se pudieron cargar las respuestas. Revisa tu conexión y toca «Actualizar»."); }
